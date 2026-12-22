@@ -1,3 +1,4 @@
+import { clipUrl } from './clips.js';
 import { texts } from './texts.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -103,11 +104,32 @@ const posterObserver = new IntersectionObserver(entries => {
   }
 }, { rootMargin: '1200px' });
 
+// starting a clip costs a frame or two, so new ones wait until the scrolling stops
+const waiting = new Set();
+let settled = 0;
+
+function playWaiting() {
+  waiting.forEach(play);
+  waiting.clear();
+}
+
+function waitForRest() {
+  clearTimeout(settled);
+  settled = setTimeout(playWaiting, 140);
+}
+
+addEventListener('scroll', waitForRest, { passive: true });
+
 const playObserver = new IntersectionObserver(entries => {
   for (const { target, intersectionRatio } of entries) {
-    if (intersectionRatio >= 0.25) play(target);
-    else target.pause();
+    if (intersectionRatio >= 0.25) {
+      if (target.paused) waiting.add(target);
+    } else {
+      waiting.delete(target);
+      target.pause();
+    }
   }
+  waitForRest();
 }, { threshold: [0, 0.25] });
 
 videos.forEach(video => {
@@ -131,8 +153,8 @@ const bossVideo = document.getElementById('boss');
 
 bossButtons.forEach(button => button.addEventListener('click', () => {
   bossButtons.forEach(other => other.setAttribute('aria-pressed', other === button));
-  const file = `media/boss-${button.dataset.boss}`;
-  bossVideo.dataset.poster = bossVideo.poster = `${file}.webp`;
-  bossVideo.src = `${file}.mp4`;
+  const name = `boss-${button.dataset.boss}`;
+  bossVideo.dataset.poster = bossVideo.poster = `media/${name}.webp`;
+  bossVideo.src = clipUrl(name);
   play(bossVideo);
 }));

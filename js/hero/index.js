@@ -3,6 +3,7 @@ import { createScene } from './scene.js';
 const canvas = document.getElementById('scene');
 const RED_SECONDS = 2.2;
 const SLOW_FRAME = 1 / 40;
+const MIN_FRAME_MS = 11; // fast monitors skip every other frame
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const smooth = x => {
@@ -43,6 +44,7 @@ async function start() {
 
   function tick(now) {
     request = requestAnimationFrame(tick);
+    if (now - last < MIN_FRAME_MS) return;
     const delta = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
     time += delta;
     last = now;

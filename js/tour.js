@@ -1,5 +1,7 @@
 // PLAY: the works one after another on the whole screen, until the visitor takes over
 
+import { clipUrl } from './clips.js';
+
 const root = document.documentElement;
 const tour = document.querySelector('.tour');
 const caption = tour.querySelector('b');
@@ -26,7 +28,7 @@ function slidesOf(element, portrait) {
   const clips = (element.matches('video') ? [element] : [...element.querySelectorAll('video')]).map(source);
   const slide = part => ({ title, clips: part, seconds: Number(part[0].origin.dataset.linger) || SECONDS });
   if (clips[0].origin.id === 'boss') {
-    return BOSSES.map(n => slide([{ ...clips[0], src: `media/boss-${n}.mp4`, poster: `media/boss-${n}.webp` }]));
+    return BOSSES.map(n => slide([{ ...clips[0], src: clipUrl(`boss-${n}`), poster: `media/boss-${n}.webp` }]));
   }
   if (portrait) return chunk(clips, PORTRAIT_ROWS).map(slide);
   return element.matches('.wall') ? [slide(clips)] : clips.map(clip => slide([clip]));
@@ -38,7 +40,8 @@ function fit(cell, { ratio, whole }) {
   const contain = Math.min(width / ratio, height);
   const cover = Math.max(width / ratio, height);
   const size = whole ? contain : Math.min(cover, contain / (1 - MAX_CROP));
-  const video = cell.lastElementChild;
+  const [backdrop, video] = cell.children;
+  backdrop.hidden = size >= cover; // the blur is not free
   video.style.width = `${Math.ceil(size * ratio)}px`;
   video.style.height = `${Math.ceil(size)}px`;
 }

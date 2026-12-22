@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZASTUPNIK</title>
+<meta name="description" content="Minecraft/Unity developer. Discord: @zastupnik">
+<meta property="og:title" content="ZASTUPNIK">
+<meta property="og:description" content="Minecraft/Unity developer. Discord: @zastupnik">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zastupnik.github.io/">
+<meta property="og:image" content="https://zastupnik.github.io/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0709">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="js/hero/scene.js">
+<link rel="modulepreload" href="js/hero/scenery.js">
+<link rel="modulepreload" href="js/hero/character.js">
+<link rel="modulepreload" href="js/hero/weather.js">
+<link rel="modulepreload" href="js/hero/shaders.js">
+<link rel="modulepreload" href="js/hero/voxels.js">
+<link rel="modulepreload" href="js/texts.js">
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/tour.js"></script>
+<script type="module" src="js/hero/index.js"></script>
+</head>
+<body>
+<header class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="topbar">
+    <button type="button" class="play">PLAY <i></i></button>
+    <div class="lang">
+      <button type="button" class="lang-current" aria-expanded="false" aria-label="Language" data-t-label="language"><span>EN</span><i></i></button>
+      <ul>
+        <li><button type="button" data-lang="ru">RU</button></li>
+        <li><button type="button" data-lang="uk">UA</button></li>
+        <li><button type="button" data-lang="en">EN</button></li>
+        <li><button type="button" data-lang="pl">PL</button></li>
+      </ul>
+    </div>
+  </div>
+  <p class="motto" lang="ja" aria-hidden="true">ひとりの方が楽だ</p>
+  <h1>ZASTUPNIK</h1>
+  <div class="intro">
+    <p data-t="role">Minecraft/Unity developer</p>
+    <button type="button" class="discord" data-copy>
+      <svg viewBox="0 0 24 18" aria-hidden="true"><path fill="currentColor" d="M20.3 1.5A19.8 19.8 0 0 0 15.4 0l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 0a19.7 19.7 0 0 0-4.9 1.5C.6 6.1-.3 10.6.1 15a20 20 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a13 13 0 0 1-2 1L17.9 18a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.5ZM8 12.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 7.5 8 7.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+      <b>@zastupnik</b>
+      <span aria-live="polite" data-t="copy">copy</span>
+    </button>
+  </div>
+</header>
+
+<div class="tour" aria-hidden="true"><b></b><i></i></div>
+
+<main>
+  <section class="works" aria-labelledby="h-works">
+    <h2 id="h-works" data-t="works">Selected work</h2>
+
+    <h3 data-t="worlds">Worlds and biomes</h3>
+    <video class="full" src="media/islands.mp4" data-poster="media/islands.webp" width="1600" height="800" muted loop playsinline preload="none"></video>
+
+    <h3 data-t="builds">Builds</h3>
+    <video class="full" src="media/castle-town.mp4" data-poster="media/castle-town.webp" width="1600" height="800" muted loop playsinline preload="none"></video>
+    <div class="pair joined">
+      <video src="media/garden.mp4" data-poster="media/garden.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+      <video src="media/winter-fjord.mp4" data-poster="media/winter-fjord.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+    </div>
+    <video class="full joined" src="media/colosseum.mp4" data-poster="media/colosseum.webp" width="1600" height="900" muted loop playsinline preload="none"></video>
+
+    <h3 data-t="armor">Armour and cosmetics</h3>
+    <video class="full uncropped" data-whole src="media/heroes.mp4" data-poster="media/heroes.webp" width="1600" height="660" muted loop playsinline preload="none"></video>
+
+    <h3 data-t="abilities">Weapons and abilities</h3>
+    <div class="pair">
+      <video src="media/skill-sword.mp4" data-poster="media/skill-sword.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+      <video src="media/skill-axe.mp4" data-poster="media/skill-axe.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+      <video src="media/skill-bow.mp4" data-poster="media/skill-bow.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+      <video src="media/skill-ice.mp4" data-poster="media/skill-ice.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+      <video src="media/skill-fire.mp4" data-poster="media/skill-fire.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+      <video src="media/skill-void.mp4" data-poster="media/skill-void.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+    </div>
+
+    <h3 data-t="dungeon">Dungeons and minigames</h3>
+    <video class="full uncropped" data-whole src="media/dungeon-run.mp4" data-poster="media/dungeon-run.webp" width="1600" height="800" data-linger="25" muted loop playsinline preload="none"></video>
+
+    <h3 data-t="cases">Loot cases</h3>
+    <video class="full" src="media/chest-dragon.mp4" data-poster="media/chest-dragon.webp" width="1600" height="800" muted loop playsinline preload="none"></video>
+    <div class="wall joined">
+      <video src="media/chest-egg.mp4" data-poster="media/chest-egg.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/chest-crystal.mp4" data-poster="media/chest-crystal.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/chest-lotus.mp4" data-poster="media/chest-lotus.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/chest-cube.mp4" data-poster="media/chest-cube.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/chest-safe.mp4" data-poster="media/chest-safe.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/chest-gift.mp4" data-poster="media/chest-gift.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+    </div>
+
+    <h3 data-t="battle_pass">Battle pass</h3>
+    <video class="full uncropped" data-whole src="media/season-pass.mp4" data-poster="media/season-pass.webp" width="1600" height="900" muted loop playsinline preload="none"></video>
+    <div class="pair joined" data-whole>
+      <video src="media/season-pass-winter.mp4" data-poster="media/season-pass-winter.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+      <video src="media/season-pass-sakura.mp4" data-poster="media/season-pass-sakura.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+    </div>
+
+    <h3 data-t="machines">Machines</h3>
+    <div class="wall">
+      <video src="media/machine-1.mp4" data-poster="media/machine-1.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/machine-2.mp4" data-poster="media/machine-2.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/machine-3.mp4" data-poster="media/machine-3.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/machine-4.mp4" data-poster="media/machine-4.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/machine-5.mp4" data-poster="media/machine-5.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/machine-6.mp4" data-poster="media/machine-6.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+    </div>
+    <video class="full joined" src="media/rig.mp4" data-poster="media/rig.webp" width="1600" height="800" muted loop playsinline preload="none"></video>
+
+    <h3 data-t="ui">Interfaces</h3>
+    <div class="stack" data-whole>
+      <video src="media/gui-1.mp4" data-poster="media/gui-1.webp" width="1920" height="1080" muted loop playsinline preload="none"></video>
+      <video src="media/gui-2.mp4" data-poster="media/gui-2.webp" width="1600" height="900" muted loop playsinline preload="none"></video>
+      <video src="media/gui-3.mp4" data-poster="media/gui-3.webp" width="1600" height="900" muted loop playsinline preload="none"></video>
+    </div>
+
+    <h3 data-t="server_ui">Server interfaces</h3>
+    <div class="pair" data-whole>
+      <video src="media/server-shop.mp4" data-poster="media/server-shop.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+      <video src="media/server-clan.mp4" data-poster="media/server-clan.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+      <video src="media/server-quests.mp4" data-poster="media/server-quests.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+      <video src="media/server-auction.mp4" data-poster="media/server-auction.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+    </div>
+
+    <h3 data-t="bosses">Bosses</h3>
+    <div class="stage">
+      <video id="boss" src="media/boss-1.mp4" data-poster="media/boss-1.webp" width="1280" height="720" muted loop playsinline preload="none"></video>
+    </div>
+    <ul class="picks">
+      <li><button type="button" data-boss="1" aria-pressed="true" aria-label="Boss 1"><img src="media/boss-1-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-boss="2" aria-pressed="false" aria-label="Boss 2"><img src="media/boss-2-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-boss="3" aria-pressed="false" aria-label="Boss 3"><img src="media/boss-3-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-boss="4" aria-pressed="false" aria-label="Boss 4"><img src="media/boss-4-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-boss="5" aria-pressed="false" aria-label="Boss 5"><img src="media/boss-5-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-boss="6" aria-pressed="false" aria-label="Boss 6"><img src="media/boss-6-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-boss="7" aria-pressed="false" aria-label="Boss 7"><img src="media/boss-7-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-boss="8" aria-pressed="false" aria-label="Boss 8"><img src="media/boss-8-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-boss="9" aria-pressed="false" aria-label="Boss 9"><img src="media/boss-9-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-boss="10" aria-pressed="false" aria-label="Boss 10"><img src="media/boss-10-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-boss="11" aria-pressed="false" aria-label="Boss 11"><img src="media/boss-11-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-boss="12" aria-pressed="false" aria-label="Boss 12"><img src="media/boss-12-s.webp" width="400" height="225" loading="lazy" alt=""></button></li>
+    </ul>
+
+    <h3 data-t="dragons">Dragons</h3>
+    <video class="full" src="media/dragons.mp4" data-poster="media/dragons.webp" width="1600" height="800" muted loop playsinline preload="none"></video>
+
+    <h3 data-t="mobs">Mobs</h3>
+    <video class="full" src="media/mobs.mp4" data-poster="media/mobs.webp" width="1600" height="686" muted loop playsinline preload="none"></video>
+
+    <h3 data-t="remakes">Before and after</h3>
+    <div class="wall">
+      <video src="media/remake-skeleton.mp4" data-poster="media/remake-skeleton.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/remake-enderman.mp4" data-poster="media/remake-enderman.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/remake-golem.mp4" data-poster="media/remake-golem.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/remake-armor.mp4" data-poster="media/remake-armor.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/remake-sword.mp4" data-poster="media/remake-sword.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+      <video src="media/remake-royal.mp4" data-poster="media/remake-royal.webp" width="960" height="540" muted loop playsinline preload="none"></video>
+    </div>
+  </section>
+
+  <section>
+    <p class="summary" data-t="about">I develop mods, plugins, websites, launchers and plenty more. When the mood strikes, I make indie games on Unity.</p>
+    <ul class="rules">
+      <li>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3 0h6v1h-6zM2 1h2v1h-2zM8 1h2v1h-2zM2 2h2v1h-2zM8 2h2v1h-2zM2 3h2v1h-2zM8 3h2v1h-2zM1 4h10v1h-10zM1 5h4v1h-4zM7 5h4v1h-4zM1 6h3v1h-3zM8 6h3v1h-3zM1 7h4v1h-4zM7 7h4v1h-4zM1 8h4v1h-4zM7 8h4v1h-4zM1 9h4v1h-4zM7 9h4v1h-4zM1 10h10v1h-10z"/><path fill="currentColor" d="M5 5h2v1h-2zM4 6h4v1h-4zM5 7h2v1h-2zM5 8h2v1h-2zM5 9h2v1h-2z"/></svg>
+        <h3 data-t="resale">I don't resell client work</h3>
+        <p data-t="resale_text">What I make for one client never goes to another, at any price.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M0 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM4 4h4v1h-4zM0 5h1v1h-1zM0 6h1v1h-1zM4 6h4v1h-4zM0 7h3v1h-3zM4 8h2v1h-2z"/><path fill="currentColor" d="M2 2h8v1h-8zM2 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM9 4h1v1h-1zM2 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM9 6h1v1h-1zM9 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM2 9h1v1h-1zM9 9h1v1h-1zM2 10h8v1h-8z"/></svg>
+        <h3 data-t="copies">I don't copy modpacks or projects</h3>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v1h-6zM3 2h10v1h-10zM2 3h4v1h-4zM10 3h4v1h-4zM2 4h2v1h-2zM6 4h4v1h-4zM12 4h2v1h-2zM1 5h3v1h-3zM5 5h6v1h-6zM12 5h3v1h-3zM1 6h2v1h-2zM4 6h3v1h-3zM9 6h3v1h-3zM13 6h2v1h-2zM1 7h2v1h-2zM4 7h3v1h-3zM9 7h3v1h-3zM13 7h2v1h-2zM1 8h2v1h-2zM4 8h3v1h-3zM9 8h3v1h-3zM13 8h2v1h-2zM1 9h2v1h-2zM4 9h3v1h-3zM9 9h3v1h-3zM13 9h2v1h-2zM1 10h3v1h-3zM5 10h6v1h-6zM12 10h3v1h-3zM2 11h2v1h-2zM6 11h4v1h-4zM12 11h2v1h-2zM2 12h4v1h-4zM10 12h4v1h-4zM3 13h10v1h-10zM5 14h6v1h-6z"/><path fill="currentColor" d="M6 3h4v1h-4zM4 4h2v1h-2zM10 4h2v1h-2zM4 5h1v1h-1zM11 5h1v1h-1zM3 6h1v1h-1zM7 6h2v1h-2zM12 6h1v1h-1zM3 7h1v1h-1zM7 7h2v1h-2zM12 7h1v1h-1zM3 8h1v1h-1zM7 8h2v1h-2zM12 8h1v1h-1zM3 9h1v1h-1zM7 9h2v1h-2zM12 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h2v1h-2zM10 11h2v1h-2zM6 12h4v1h-4z"/></svg>
+        <h3 data-t="free">I don't work for free</h3>
+        <p data-t="free_text">The price for your task can be discussed on Discord. I'm also open to barter.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 0h10v1h-10zM1 1h10v1h-10zM1 2h1v1h-1zM5 2h2v1h-2zM10 2h1v1h-1zM1 3h1v1h-1zM5 3h2v1h-2zM10 3h1v1h-1zM1 4h1v1h-1zM5 4h2v1h-2zM10 4h1v1h-1zM1 5h4v1h-4zM7 5h4v1h-4zM1 6h3v1h-3zM8 6h3v1h-3zM1 7h3v1h-3zM8 7h3v1h-3zM1 8h3v1h-3zM5 8h2v1h-2zM8 8h3v1h-3zM1 9h10v1h-10zM1 10h10v1h-10z"/></svg>
+        <h3 data-t="malware">I don't write malicious code of any kind</h3>
+        <p data-t="malware_text">That includes cheats.</p>
+      </li>
+      <li class="wide">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2 0h8v1h-8zM1 1h1v1h-1zM10 1h1v1h-1zM1 2h1v1h-1zM3 2h5v1h-5zM10 2h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM3 4h6v1h-6zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM3 6h4v1h-4zM10 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM3 8h6v1h-6zM10 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h8v1h-8z"/><path fill="currentColor" d="M2 1h8v1h-8zM2 2h1v1h-1zM8 2h2v1h-2zM2 3h8v1h-8zM2 4h1v1h-1zM9 4h1v1h-1zM2 5h8v1h-8zM2 6h1v1h-1zM7 6h3v1h-3zM2 7h8v1h-8zM2 8h1v1h-1zM9 8h1v1h-1zM2 9h8v1h-8z"/></svg>
+        <h3 data-t="brief">I don't take a job if you can't clearly describe the task and don't know what result you want</h3>
+      </li>
+      <li class="wide free">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 0h8v1h-8zM1 1h12v1h-12zM6 2h8v1h-8zM8 3h7v1h-7zM9 4h6v1h-6zM10 5h5v1h-5zM11 6h5v1h-5zM12 7h4v1h-4zM13 8h3v1h-3zM13 9h3v1h-3zM14 10h2v1h-2zM14 11h2v1h-2zM14 12h2v1h-2zM14 13h2v1h-2zM14 14h1v1h-1z"/><path fill="currentColor" d="M9 5h1v1h-1zM8 6h3v1h-3zM7 7h3v1h-3zM6 8h3v1h-3zM5 9h3v1h-3zM4 10h3v1h-3zM3 11h3v1h-3zM2 12h3v1h-3zM1 13h3v1h-3zM1 14h2v1h-2z"/></svg>
+        <h3 data-t="fixes">Fixes for bugs, crashes and other problems in my work are free</h3>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12 0h3v1h-3zM11 1h4v1h-4zM10 2h5v1h-5zM9 3h5v1h-5zM8 4h5v1h-5zM7 5h5v1h-5zM6 6h5v1h-5zM6 7h4v1h-4zM7 8h2v1h-2z"/><path fill="currentColor" d="M5 7h1v1h-1zM4 8h3v1h-3zM3 9h5v1h-5zM2 10h6v1h-6zM2 11h6v1h-6zM2 12h5v1h-5zM1 13h5v1h-5zM1 14h3v1h-3z"/></svg>
+        <h3 data-t="taste">I'm not a professional designer, so without a reference I do the visual part to my own taste</h3>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-serv">
+    <h2 id="h-serv" data-t="services">Services</h2>
+    <div class="groups">
+      <div class="group">
+        <h3 data-t="mods">Mods and modpacks</h3>
+        <ul>
+          <li data-t="mods_new">Mods from scratch</li>
+          <li data-t="mods_rework">Changes to existing mods</li>
+          <li data-t="mods_port">Porting to another version</li>
+          <li data-t="mods_crashes">Crash and conflict fixes</li>
+          <li data-t="mods_performance">Optimisation</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3 data-t="plugins">Plugins</h3>
+        <ul>
+          <li data-t="plugins_new">Plugins from scratch</li>
+          <li data-t="plugins_rework">Changes to existing plugins</li>
+          <li data-t="plugins_server">Server setup</li>
+          <li data-t="plugins_minigames">Minigames</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3 data-t="models">Models and interfaces</h3>
+        <ul>
+          <li data-t="models_mobs">Mobs and bosses with animation</li>
+          <li data-t="models_gear">Armour, weapons, items</li>
+          <li data-t="models_builds">Builds and structures</li>
+          <li data-t="models_ui">Menus and HUD</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3 data-t="games">Services and games</h3>
+        <ul>
+          <li data-t="games_site">Websites</li>
+          <li data-t="games_launcher">Launchers</li>
+          <li data-t="games_bot">Discord bots</li>
+          <li data-t="games_unity">Unity games</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <button type="button" class="handle" data-copy>
+    <b>@zastupnik</b>
+    <span>Discord, <span aria-live="polite" data-t="copy">copy</span></span>
+  </button>
+</footer>
+</body>
+</html>
